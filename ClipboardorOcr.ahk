@@ -1,11 +1,11 @@
 clipboardorocr(){
 A_Clipboard := "" ;
 Send "^c"
-if !ClipWait(0.5){
-    Send "+P"
-}
-if (A_Clipboard = "")
-{   MsgBox  "The attempt to copy text onto the clipboard failed.",,"T3"
+clipWait(2)
+if !A_Clipboard{
+    Send "+P" ;OCR
+    ClipWait (10)
+    MsgBox  A_Clipboard,,"T1"
 }
 else
 {   MsgBox  A_Clipboard,,"T1"
